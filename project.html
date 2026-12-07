@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Madhura's Craft & Merch Store</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <header>
+        <h1>Madhura's Craft & Merch Store</h1>
+        <p>Handmade crafts and custom prints delivered across India.</p>
+    </header>
+
+    <main>
+        <div class="product-grid">
+            {% for product in products %}
+            <div class="card">
+                <h3>{{ product.name }}</h3>
+                <p>{{ product.desc }}</p>
+                <span class="price">{{ product.price }}</span>
+                <button onclick="alert('Redirecting to checkout/WhatsApp order!')">Order Now</button>
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+</body>
+
+</html>
