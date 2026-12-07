@@ -1,0 +1,105 @@
+from flask import Flask, render_template
+
+app = Flask(__name__) 
+
+
+@app.route("/")
+def home():
+  # Sample products list (you can replace these with your actual items)
+  products = [
+    {
+        "name": "Custom Graphic Tee",
+        "price": "₹499",
+        "desc": "100% cotton, high-quality print.",
+    },
+    {
+        "name": "Oversized Streetwear Tee",
+        "price": "₹699",
+        "desc": "Heavyweight 240 GSM cotton with puff-print or back-print designs.",
+    },
+    {
+        "name": "Custom Embroidered Polo",
+        "price": "₹799",
+        "desc": "Minimalist chest embroidery on breathable piqué cotton.",
+    },
+    {
+        "name": "Tie-Dye Crop Top / Tee",
+        "price": "₹599",
+        "desc": "Hand-dyed pastel or earthy tones with custom text.",
+    },
+    {
+        "name": "Resin Keychain",
+        "price": "₹199",
+        "desc": "Handmade with custom initials and gold flakes.",
+    },
+    {
+        "name": "Pressed Flower Resin Keychain",
+        "price": "₹249",
+        "desc": "Real dried baby’s breath or marigold petals suspended in clear resin.",
+    },
+    {
+        "name": "Spotify Code / QR Keychain",
+        "price": "₹299",
+        "desc": "Custom scannable song code or photo strip encased in resin.",
+    },
+    {
+        "name": "Glow-in-the-Dark Zodiac Keychain",
+        "price": "₹249",
+        "desc": "Coloured resin with luminous pigments and star sign charms.",
+    },
+    {
+        "name": "Scented Soy Candle",
+        "price": "₹349",
+        "desc": "Vanilla and lavender fragrance, 25-hour burn time.",
+    },
+    {
+        "name": "Coffee & Hazelnut Jar Candle",
+        "price": "₹399",
+        "desc": "Rich café-style aroma with a crackling wooden wick.",
+    },
+    {
+        "name": "Festive Mogra & Sandalwood Candle",
+        "price": "₹449",
+        "desc": "Traditional floral-woody blend poured into a reusable brass or terracotta diya jar.",
+    },
+    {
+        "name": "Mini Travel Tin Candle Set",
+        "price": "₹499",
+        "desc": "Pack of three 10-hour burn tins in Rose, Lemongrass, and Ocean Breeze.",
+    },
+    {
+        "name": "Canvas Tote Bag",
+        "price": "₹349",
+        "desc": "Heavy-duty unbleached cotton tote with custom minimalist line-art print.",
+    },
+    {
+        "name": "Resin Coaster Set (Set of 2)",
+        "price": "₹499",
+        "desc": "Handmade geode-style resin coasters with gold-leaf edges.",
+    },
+    {
+        "name": "Custom Ceramic Mug",
+        "price": "₹299",
+        "desc": "Matte-finish ceramic mug with personalised name or quote.",
+    },
+    {
+        "name": "Wax Melt Bars",
+        "price": "₹199",
+        "desc": "Hand-poured soy wax melts in floral and fruity scents for aroma diffusers.",
+    },
+    {
+        "name": "Enamel Pin / Badge Set",
+        "price": "₹249",
+        "desc": "Set of 3 quirky illustrated pins for backpacks and denim jackets.",
+    },
+    {
+        "name": "Macramé Wall Hanging",
+        "price": "₹599",
+        "desc": "Hand-knotted cotton cord decor piece for bedrooms or workspaces.",
+    },
+]
+  return render_template("index.html", products=products)
+
+
+if __name__ == "__main__":
+  app.run(debug=True)
